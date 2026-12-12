@@ -1,0 +1,989 @@
+<!doctype html>
+<html] lang="en" class="js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rishi Vijayan (11-A) — For Head Boy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --bg-2: #eff6ff;
+        --surface: #ffffff;
+        --line: rgba(15, 23, 42, 0.1);
+        --text: #0f172a;
+        --muted: #475569;
+        --faint: #64748b;
+        --accent: #2563eb;
+        --accent-soft: rgba(37, 99, 235, 0.1);
+        --accent-2: #0ea5e9;
+        --r: 18px;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Crisp daylight glow + subtle grid texture */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            110% 75% at 85% -10%,
+            rgba(37, 99, 235, 0.12),
+            transparent 55%
+          ),
+          radial-gradient(
+            90% 60% at -10% 20%,
+            rgba(14, 165, 233, 0.1),
+            transparent 60%
+          );
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image: radial-gradient(
+          rgba(15, 23, 42, 0.08) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      /* NAV */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 0 8px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .brand {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        letter-spacing: -0.01em;
+      }
+
+      .brand span {
+        color: var(--accent);
+      }
+
+      .nav-cta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 9px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: 0.35s var(--ease);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      }
+
+      .nav-cta:hover,
+      .nav-cta:focus-visible {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        outline: none;
+      }
+
+      /* HERO */
+      header {
+        padding: 60px 0 52px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 6px 14px;
+        border-radius: 999px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      }
+
+      .eyebrow .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-soft);
+        animation: pulse 2.4s var(--ease) infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(0.7);
+          opacity: 0.6;
+        }
+      }
+
+      h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 400;
+        font-size: clamp(2.5rem, 9vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-bottom: 22px;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .lede {
+        font-size: 1.08rem;
+        color: var(--muted);
+        max-width: 44ch;
+        margin-bottom: 34px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.94rem;
+        padding: 14px 24px;
+        border-radius: 999px;
+        transition: 0.35s var(--ease);
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus-visible {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .btn-ghost {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+
+      .btn-ghost:hover,
+      .btn-ghost:focus-visible {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .btn .arrow {
+        transition: transform 0.35s var(--ease);
+      }
+
+      .btn:hover .arrow {
+        transform: translate(3px, -3px);
+      }
+
+      /* MARQUEE */
+      .marquee {
+        margin: 48px 0 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+        overflow: hidden;
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 10%,
+          #000 90%,
+          transparent
+        );
+      }
+
+      .marquee-track {
+        display: flex;
+        gap: 34px;
+        white-space: nowrap;
+        width: max-content;
+        animation: scroll 24s linear infinite;
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: 1.15rem;
+        color: var(--muted);
+      }
+
+      .marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .marquee-track b {
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 500;
+      }
+
+      @keyframes scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 58px 0;
+      }
+
+      .head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+
+      .head .num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .head h2 {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: clamp(1.75rem, 6vw, 2.3rem);
+        letter-spacing: -0.01em;
+      }
+
+      /* MANIFESTO / PRIORITIES */
+      .priorities {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .card {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 24px;
+        overflow: hidden;
+        background: var(--surface);
+        transition: 0.4s var(--ease);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(37, 99, 235, 0.4);
+        box-shadow: 0 20px 40px -22px rgba(37, 99, 235, 0.22);
+      }
+
+      .thumb {
+        height: 112px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .t1 {
+        background: linear-gradient(135deg, #2563eb, #38bdf8);
+      }
+      .t2 {
+        background: linear-gradient(135deg, #0d9488, #34d399);
+      }
+      .t3 {
+        background: linear-gradient(135deg, #4f46e5, #818cf8);
+      }
+
+      .thumb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.35) 1px,
+          transparent 1px
+        );
+        background-size: 14px 14px;
+        opacity: 0.5;
+      }
+
+      .thumb .tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(6px);
+        color: #fff;
+        padding: 5px 11px;
+        border-radius: 999px;
+      }
+
+      .card h3 {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: 1.35rem;
+        letter-spacing: -0.01em;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      /* ABOUT */
+      .about p {
+        font-size: 1.15rem;
+        color: var(--text);
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+
+      .about p.sub {
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      .highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .chip {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.03em;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 15px;
+        transition: 0.3s var(--ease);
+        background: var(--surface);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      }
+
+      .chip:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      /* FEEDBACK BOXES (SUGGESTIONS & REVIEWS) */
+      .feedback-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 26px;
+        box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.07);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .box h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.4rem;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .box .desc {
+        font-size: 0.92rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .field label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.94rem;
+        color: var(--text);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 14px;
+        transition: 0.25s var(--ease);
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: var(--surface);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .box .btn-primary {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 20px;
+      }
+
+      .entries {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 220px;
+        overflow-y: auto;
+      }
+
+      .entry-item {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-size: 0.88rem;
+      }
+
+      .entry-author {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 3px;
+      }
+
+      .entry-text {
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      /* CONTACT BANNER */
+      .contact {
+        text-align: center;
+        background: linear-gradient(180deg, var(--surface), var(--bg-2));
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 48px 26px;
+        margin-top: 24px;
+        box-shadow: 0 22px 50px -30px rgba(37, 99, 235, 0.2);
+      }
+
+      .contact h2 {
+        font-family: "Fraunces", serif;
+        font-weight: 400;
+        font-size: clamp(1.9rem, 7vw, 2.7rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 12px 0 24px;
+      }
+
+      .contact h2 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .contact-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 11px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: 0.3s var(--ease);
+      }
+
+      .contact-pill:hover,
+      .contact-pill:focus-visible {
+        color: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 32px 0 44px;
+        color: var(--faint);
+        font-size: 0.82rem;
+      }
+
+      /* REVEAL ANIMATION */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.75s var(--ease),
+          transform 0.75s var(--ease);
+      }
+
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      header .reveal {
+        transition-delay: calc(var(--i, 0) * 85ms);
+      }
+
+      @media (min-width: 700px) {
+        .wrap {
+          padding: 0 36px;
+        }
+        header {
+          padding: 84px 0 64px;
+        }
+        .priorities {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .priorities .card:first-child {
+          grid-column: 1 / -1;
+        }
+        .priorities .card:first-child .thumb {
+          height: 155px;
+        }
+        .feedback-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .dot,
+        .marquee-track {
+          animation: none;
+        }
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <div class="brand">Rishi Vijayan<span>.</span></div>
+        <a href="#voice" class="nav-cta">Share Your Ideas</a>
+      </nav>
+
+      <header>
+        <span class="eyebrow reveal" style="--i: 0">
+          <span class="dot"></span>
+          <span class="mono">Rishi Vijayan · Class 11-A · For Head Boy</span>
+        </span>
+        <h1 class="reveal" style="--i: 1">
+          Stronger sports. Smarter clubs. <em>Every student seen.</em>
+        </h1>
+        <p class="lede reveal" style="--i: 2">
+          I&apos;m running for Head Boy to revive our school&apos;s sports
+          culture, build vibrant after-school clubs, and create more platforms
+          where every talent gets a stage.
+        </p>
+        <div class="cta-row reveal" style="--i: 3">
+          <a href="#manifesto" class="btn btn-primary">
+            Read my manifesto <span class="arrow">↗</span>
+          </a>
+          <a href="#voice" class="btn btn-ghost">Drop a suggestion</a>
+        </div>
+
+        <div class="marquee reveal" style="--i: 4">
+          <div class="marquee-track">
+            <span>
+              Sports Environment <b>✦</b> Expansion of Extracurricular Clubs
+              <b>✦</b> Expanding Participation <b>✦</b> Cricket &amp; Athletics
+              <b>✦</b> Quiz &amp; Speaking Clubs <b>✦</b>
+            </span>
+            <span aria-hidden="true">
+              Sports Environment <b>✦</b> Expansion of Extracurricular Clubs
+              <b>✦</b> Expanding Participation <b>✦</b> Cricket &amp; Athletics
+              <b>✦</b> Quiz &amp; Speaking Clubs <b>✦</b>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="manifesto">
+          <div class="head reveal">
+            <span class="num">01</span>
+            <h2>My 3 Core Priorities</h2>
+          </div>
+          <div class="priorities">
+            <article class="card reveal">
+              <div class="thumb t1">
+                <span class="tag">PRIORITY 01 · SPORTS INFRASTRUCTURE</span>
+              </div>
+              <h3>Reviving Cricket &amp; Multi-Sport Culture</h3>
+              <p>
+                Our sports scene deserves a major comeback. I plan to restore
+                and actively utilize our practice nets, bring back our cricket
+                tradition, and move beyond just inter-house matches by
+                introducing tennis and competitive inter-school tournaments.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="thumb t2">
+                <span class="tag">PRIORITY 02 · EXTRACURRICULARS</span>
+              </div>
+              <h3>Structured After-School Clubs</h3>
+              <p>
+                Alongside culturals, academic and intellectual interests
+                deserve a real home. I will launch dedicated Quiz, Reading, and
+                Public Speaking clubs with clear student leadership and regular
+                events throughout the year.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="thumb t3">
+                <span class="tag">PRIORITY 03 · PARTICIPATION</span>
+              </div>
+              <h3>More Events, Bigger Opportunities</h3>
+              <p>
+                Talent shouldn&apos;t go unnoticed for lack of a stage. By
+                hosting frequent, well-organized school events, we will get more
+                students involved, build school spirit, and elevate our
+                school&apos;s reputation everywhere we compete.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" class="about">
+          <div class="head reveal">
+            <span class="num">02</span>
+            <h2>Who I Am</h2>
+          </div>
+          <p class="reveal">
+            Hi, I&apos;m <strong>Rishi Vijayan</strong> from
+            <strong>11-A</strong>. Whether I&apos;m competing on a chessboard,
+            training in karate, or taking part in school culturals and sports,
+            I believe great leadership starts with showing up and putting in
+            the work.
+          </p>
+                    <p class="sub reveal">
+            As Head Boy, my goal isn&apos;t to make empty promises—it&apos;s to
+            listen to what students actually want, organize teams that get
+            things done, and leave our school more active and inclusive than
+            ever.
+          </p>
+          <div class="highlights reveal">
+            <span class="chip">RMO 2026</span>
+            <span class="chip">Guinness World Record Holder</span>
+            <span class="chip">FIDE-Rated Chess Player</span>
+            <span class="chip">Karate Green Belt</span>
+            <span class="chip">Keyboard Enthusiast</span>
+            <span class="chip">Culturals &amp; Sports</span>
+          </div>
+        </section>
+
+        <section id="voice">
+          <div class="head reveal">
+            <span class="num">03</span>
+            <h2>Your Voice Matters</h2>
+          </div>
+
+          <div class="feedback-grid">
+            <!-- SUGGESTION BOX -->
+            <div class="box reveal">
+              <h3>Suggestion Box</h3>
+              <p class="desc">
+                Drop your suggestions you&apos;d like to see in our school.
+              </p>
+              <form id="suggestion-form">
+                <div class="field">
+                  <label for="sug-name">Name (Optional)</label>
+                  <input
+                    type="text"
+                    id="sug-name"
+                    placeholder="Leave blank for Anonymous"
+                  />
+                </div>
+                <div class="field">
+                  <label for="sug-text">Your Suggestion</label>
+                  <textarea
+                    id="sug-text"
+                    required
+                    placeholder="e.g., Inter-class chess tournament, longer library hours..."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Post Suggestion
+                </button>
+              </form>
+              <div class="entries" id="suggestion-list" aria-live="polite"></div>
+            </div>
+
+            <!-- REVIEW BOX -->
+            <div class="box reveal">
+              <h3>Review Box</h3>
+              <p class="desc">Drop your thoughts on my ideas.</p>
+              <form id="review-form">
+                <div class="field">
+                  <label for="rev-name">Name (Optional)</label>
+                  <input
+                    type="text"
+                    id="rev-name"
+                    placeholder="Leave blank for Anonymous"
+                  />
+                </div>
+                <div class="field">
+                  <label for="rev-text">Your Thoughts</label>
+                  <textarea
+                    id="rev-text"
+                    required
+                    placeholder="Share what you think about the sports & club plans..."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Post Review
+                </button>
+              </form>
+              <div class="entries" id="review-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="contact reveal">
+            <span class="mono">Got questions? Reach out directly</span>
+            <h2>Let&apos;s build a better school <em>together.</em></h2>
+            <div class="contact-links">
+              <a href="tel:+918438881196" class="contact-pill"
+                >📞 +91 84388 81196</a
+              >
+              <a href="mailto:rishivijayan.231@gmail.com" class="contact-pill"
+                >✉️ rishivijayan.231@gmail.com</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Rishi Vijayan · 11-A · Head Boy Campaign 2026</span>
+        <span>Vote for Action &amp; Opportunity</span>
+      </footer>
+    </div>
+
+    <script>
+      // Reveal animations
+      window.addEventListener("load", () => {
+        document
+          .querySelectorAll("header .reveal")
+          .forEach((el) => el.classList.add("in"));
+      });
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document
+        .querySelectorAll("main .reveal")
+        .forEach((el) => io.observe(el));
+
+      const safeStorage = {
+  get(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+};
+
+
+      // Interactive Suggestion & Review Boxes
+      function setupBoard(formId, nameId, textId, listId, storageKey, samples) {
+        const form = document.getElementById(formId);
+        const nameInput = document.getElementById(nameId);
+        const textInput = document.getElementById(textId);
+        const list = document.getElementById(listId);
+
+        let items = JSON.parse(localStorage.getItem(storageKey)) || samples;
+
+        function render() {
+          list.innerHTML = "";
+          items.forEach((item) => {
+            const div = document.createElement("div");
+            div.className = "entry-item";
+
+            const author = document.createElement("div");
+            author.className = "entry-author";
+            author.textContent = item.name;
+
+            const body = document.createElement("div");
+            body.className = "entry-text";
+            body.textContent = item.text;
+
+            div.appendChild(author);
+            div.appendChild(body);
+            list.appendChild(div);
+          });
+        }
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const textVal = textInput.value.trim();
+          if (!textVal) return;
+
+          const nameVal = nameInput.value.trim() || "Anonymous";
+          items.unshift({ name: nameVal, text: textVal });
+          localStorage.setItem(storageKey, JSON.stringify(items));
+
+          nameInput.value = "";
+          textInput.value = "";
+          render();
+        });
+
+        render();
+      }
+
+      setupBoard(
+        "suggestion-form",
+        "sug-name",
+        "sug-text",
+        "suggestion-list",
+        "rishi_suggestions_v1",
+        []
+      );
+
+      setupBoard(
+        "review-form",
+        "rev-name",
+        "rev-text",
+        "review-list",
+        "rishi_reviews_v1",
+        []
+      );
+    </script>
+  </body>
+</html>
